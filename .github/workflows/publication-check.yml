@@ -1,4 +1,4 @@
-name: Publication checks
+name: Проверки публикации
 
 on:
   push:
@@ -11,12 +11,12 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout history
+      - name: Получить историю
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
 
-      - name: Load pinned publication rules
+      - name: Загрузить закреплённые правила публикации
         shell: bash
         run: |
           curl --fail --silent --show-error --location \
@@ -24,7 +24,7 @@ jobs:
             --output "$RUNNER_TEMP/publication-rules.sh"
           test -s "$RUNNER_TEMP/publication-rules.sh"
 
-      - name: Check each new commit
+      - name: Проверить каждый новый коммит
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}

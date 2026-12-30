@@ -1,39 +1,36 @@
-# Goldbet QA
+# Тестирование Goldbet
 
-Exploratory testing of Goldbet registration and sign-in. Reproducible findings, screenshots and browser evidence help reviewers reproduce and prioritise the issues.
+Исследовательское тестирование регистрации и входа Goldbet. Баг-репорты с шагами воспроизведения и доказательствами помогают проверить дефекты и выбрать порядок исправления.
 
-[![Git checks](https://github.com/murpiano/goldbet/actions/workflows/kysaro.yml/badge.svg)](https://github.com/murpiano/goldbet/actions/workflows/kysaro.yml)&emsp;[![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
+[![Проверки Git](https://github.com/murpiano/goldbet/actions/workflows/kysaro.yml/badge.svg)](https://github.com/murpiano/goldbet/actions/workflows/kysaro.yml)&emsp;[![Лицензия MIT](https://img.shields.io/badge/%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-informational)](LICENSE)
 
-[About](#about)&emsp;[Report](reports/registration/REPORT.md)&emsp;[Rough edges](#rough-edges)
+[О проекте](#о-проекте)&emsp;[Отчёт](reports/registration/REPORT.md)&emsp;[Проверки](#проверки)&emsp;[Ограничения](#ограничения)
 
-## About
+## О проекте
 
-The [Russian-language report](reports/registration/REPORT.md) covers the registration and sign-in assignment on 30 December 2026. It contains four confirmed defects. Each has reproduction steps, actual and expected behaviour, proposed severity and priority, and evidence.
+[Общий отчёт](reports/registration/REPORT.md) содержит время выполнения и таблицу четырёх дефектов с приоритетами и обоснованием порядка исправления. По ссылке в названии открывается отдельный баг-репорт: шаги, окружение, фактический и ожидаемый результат, серьёзность, приоритет и доказательства.
 
-Start with [GB-001](reports/registration/bugs/GB-001.md): the active Log In button silently ignores clicks after consent is unchecked on the registration form.
+Проверка выполнена 30 декабря 2026 года на странице https://goldpulse.st/registration.
 
-## Testing
+## Проверки
 
-The report records interactive browser exploration. This repository does not run automated tests against the external website.
-
-Git metadata checks require Node.js 24 and npm:
+Исследование проведено в браузере. Для проверки сообщений коммитов и оформления изменений нужны Node.js 24 и npm:
 
 ```bash
 npm ci
-npx --no-install kysaro -m "docs: update registration report"
-npx --no-install kysaro branch docs/registration-report
+npx --no-install kysaro -m "docs: уточнить отчёт о регистрации"
 git diff --check
 ```
 
-GitHub Actions checks commit messages and publication hygiene. The report documents the tested environment and limits separately from these repository checks.
+GitHub Actions проверяет сообщения коммитов и содержимое публикации. Эти проверки не запускают сценарии регистрации на сайте.
 
-## Rough edges
+## Ограничения
 
-- Successful account creation, email/SMS delivery, completed social sign-in and authenticated sessions were not verified without controlled test accounts.
-- Mobile layouts were checked as browser viewports, not on physical phones. Screen-reader semantics were inspected, but NVDA and VoiceOver were not run.
-- Findings describe the observed website during the recorded session. The site can change independently of this repository.
-- The MIT license covers original report text and repository tooling. Goldbet screenshots, logos and other third-party content retain their respective rights and are included as testing evidence.
+- Успешная регистрация, доставка писем и SMS, завершённый вход через соцсети и работа после входа не проверены без контролируемых тестовых аккаунтов.
+- Мобильная вёрстка проверялась в браузере с узким окном. Физические телефоны, NVDA и VoiceOver не использовались.
+- Результаты относятся к состоянию сайта во время проверки.
+- Лицензия MIT распространяется на авторские тексты и инструменты репозитория. Права на скриншоты и другие материалы Goldbet сохраняются за их владельцами.
 
 ---
 
-<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.gif" alt="Authored by murpiano" height="95"></a>
+<a href="https://github.com/murpiano"><img src="resources/murpiano-signature.gif" alt="Автор: murpiano" height="95"></a>

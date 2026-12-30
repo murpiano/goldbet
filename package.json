@@ -2,7 +2,7 @@
   "name": "goldbet-qa",
   "version": "1.0.0",
   "private": true,
-  "description": "Exploratory testing reports for Goldbet registration and sign-in",
+  "description": "Исследовательское тестирование регистрации и входа Goldbet: баг-репорты и доказательства.",
   "license": "MIT",
   "scripts": {
     "check:git": "kysaro ci"
