@@ -8,9 +8,9 @@ Exploratory testing of Goldbet registration and sign-in. Reproducible findings, 
 
 ## About
 
-The [Russian-language report](reports/registration/REPORT.md) covers the registration and sign-in assignment on 30 December 2026. It contains four confirmed defects and one reproducible UX observation requiring product clarification. Each has reproduction steps, actual and expected behaviour, proposed severity and priority, and evidence.
+The [Russian-language report](reports/registration/REPORT.md) covers the registration and sign-in assignment on 30 December 2026. It contains four confirmed defects. Each has reproduction steps, actual and expected behaviour, proposed severity and priority, and evidence.
 
-Start with [GB-001](reports/registration/bugs/GB-001.md): declining the registration agreement silently prevents the sign-in form from submitting.
+Start with [GB-001](reports/registration/bugs/GB-001.md): the active Log In button silently ignores clicks after consent is unchecked on the registration form.
 
 ## Testing
 
