@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-30T11:48:58.050Z",
+  "url": "https://goldpulse.st/registration?currency=EUR&method=email&mode=sign-up&bonus=171",
+  "fields": [
+    {
+      "name": "email",
+      "type": "text",
+      "invalid": "true",
+      "ariaLabel": null,
+      "labels": [
+        "",
+        ""
+      ],
+      "describedby": null,
+      "errormessage": null
+    },
+    {
+      "name": "password",
+      "type": "password",
+      "invalid": "true",
+      "ariaLabel": null,
+      "labels": [],
+      "describedby": null,
+      "errormessage": null
+    }
+  ],
+  "errors": [
+    {
+      "text": "Invalid email",
+      "id": "",
+      "liveAncestor": false
+    },
+    {
+      "text": "Password must be at least 6 characters long",
+      "id": "",
+      "liveAncestor": false
+    }
+  ]
+}

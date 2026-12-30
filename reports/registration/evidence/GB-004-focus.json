@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-30T11:45:51.595Z",
+  "url": "https://goldpulse.st/registration?currency=EUR&method=phone&mode=sign-up&bonus=171",
+  "dialogOpen": true,
+  "focusedElement": {
+    "tag": "BUTTON",
+    "label": "Close",
+    "testId": "signUpPageCloseButton",
+    "inDialog": false
+  }
+}

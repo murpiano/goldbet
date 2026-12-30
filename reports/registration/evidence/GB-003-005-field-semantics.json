@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-30T11:45:45.419Z",
+  "url": "https://goldpulse.st/registration?currency=EUR&method=phone&mode=sign-up&bonus=171",
+  "fields": [
+    {
+      "name": "tel",
+      "placeholder": "41 2345678",
+      "type": "text",
+      "invalid": "true",
+      "ariaLabel": null,
+      "labels": [
+        ""
+      ],
+      "describedby": null,
+      "errormessage": null
+    },
+    {
+      "name": "password",
+      "placeholder": "Enter your password",
+      "type": "password",
+      "invalid": "true",
+      "ariaLabel": null,
+      "labels": [],
+      "describedby": null,
+      "errormessage": null
+    }
+  ],
+  "comboboxes": [
+    {
+      "visibleText": "Euro€ | EUR",
+      "ariaLabel": null,
+      "labelledby": null
+    },
+    {
+      "visibleText": "Your Welcome Bonus100% + 200 Free Spins on 1st Deposit",
+      "ariaLabel": null,
+      "labelledby": null
+    }
+  ],
+  "errors": [
+    {
+      "text": "Invalid phone number",
+      "id": "",
+      "liveAncestor": false
+    },
+    {
+      "text": "Password must be at least 6 characters long",
+      "id": "",
+      "liveAncestor": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "goldbet-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exploratory testing reports for Goldbet registration and sign-in",
+  "license": "MIT",
+  "scripts": {
+    "check:git": "kysaro ci"
+  },
+  "devDependencies": {
+    "kysaro": "^0.5.0"
+  }
+}

@@ -1,0 +1,73 @@
+name: Publication checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+
+      - name: Load pinned publication rules
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location \
+            https://raw.githubusercontent.com/murpiano/murpiano-dx/072f7ec8df4a1f9aa367ddc50c0d92b4a702ff83/skills/repo-cleanup/patterns.sh \
+            --output "$RUNNER_TEMP/publication-rules.sh"
+          test -s "$RUNNER_TEMP/publication-rules.sh"
+
+      - name: Check each new commit
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C.UTF-8
+          source "$RUNNER_TEMP/publication-rules.sh"
+          : "${TEXT:?}" "${FILES:?}" "${SECRET_TEXT:?}"
+          : "${SECRET_FILES:?}" "${SECRET_FILES_OK:?}"
+
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            git rev-list --reverse "$HEAD_SHA" > "$RUNNER_TEMP/commits"
+          else
+            git cat-file -e "$BASE_SHA^{commit}"
+            git rev-list --reverse "$BASE_SHA..$HEAD_SHA" > "$RUNNER_TEMP/commits"
+          fi
+
+          failed=0
+          while read -r commit; do
+            parent=$(git rev-parse "$commit^" 2>/dev/null) || parent=$(git hash-object -t tree /dev/null)
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            git diff "$parent" "$commit" -- . "${LOCKS[@]}" > "$RUNNER_TEMP/change"
+            git diff --name-only --diff-filter=ACMR "$parent" "$commit" > "$RUNNER_TEMP/files"
+
+            if grep -qiE "$TEXT" "$RUNNER_TEMP/message" || grep -qiE "$TEXT" "$RUNNER_TEMP/change"; then
+              echo "::error::Publication text policy failed in $commit"
+              failed=1
+            fi
+            if grep -qE "$FILES" "$RUNNER_TEMP/files"; then
+              echo "::error::Disallowed internal file in $commit"
+              failed=1
+            fi
+            grep -E "$SECRET_FILES" "$RUNNER_TEMP/files" | grep -vE "$SECRET_FILES_OK" > "$RUNNER_TEMP/restricted" || true
+            if [[ -s "$RUNNER_TEMP/restricted" ]]; then
+              echo "::error::Restricted credential file in $commit"
+              failed=1
+            fi
+            git diff --name-only -G "$SECRET_TEXT" "$parent" "$commit" -- . "${LOCKS[@]}" > "$RUNNER_TEMP/sensitive"
+            if [[ -s "$RUNNER_TEMP/sensitive" ]]; then
+              echo "::error::Possible credential in $commit; matched values withheld"
+              cat "$RUNNER_TEMP/sensitive"
+              failed=1
+            fi
+          done < "$RUNNER_TEMP/commits"
+          exit "$failed"
